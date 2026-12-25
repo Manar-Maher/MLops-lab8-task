@@ -1,13 +1,19 @@
-$ python src/main.py --thread demo "What is the difference between a data lake and a data warehouse?"
+$ python src/main.py --thread demo "What is a feature store?"
 --- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 0 ---
 
-[Student] What is the difference between a data lake and a data warehouse?
+[Student] What is a feature store?
 
 [Supervisor] next -> Researcher
-[Researcher] Searched: ['difference between data lake and data warehouse']. Slides: 23, 25, 31, 105, 132
+[Researcher] Searched: ['feature store']. Slides: 40, 41, 46, 50, 132
 
 [Supervisor] next -> Writer
-[Writer] A data lake stores raw data in its original format using schema-on-read [slide 31]. A data warehouse stores structured data with a predefined schema using schema-on-write and is optimized for analytical queries [slide 132]. The data lake keeps all data as it arrives, while the data warehouse organizes data for analysis [slide 23].
+[Writer] A Feature Store is a system that stores ready-to-use features for machine learning models. Features are input variables used by models to make predictions. It calculates useful features from raw data and stores them efficiently. This allows models to use precomputed values instead of recalculating features each time. [slide 40]
+
+[Supervisor] next -> Reviewer
+[Reviewer] NEEDS_REWRITE: The draft answer is presented as if it is a complete response to the question 'What is a feature store?' and references slide 40, which does cover the topic. However, the draft includes a statement that 'It calculates useful features from raw data and stores them efficiently' — this is a critical point that is not present in the slides. The slides only say that features are calculated and stored in a Feature Store, but they do not say that the Feature Store *calculates* features. In fact, the slides emphasize that the Feature Store provides *ready-to-use* features, implying that the calculation happens elsewhere (e.g., in feature engineering), and the Feature Store merely stores them. The draft incorrectly implies that the Feature Store performs the calculation, which contradicts the slides' message that the Feature Store is for *storing*, not *calculating* features. This is a factual inaccuracy and misrepresentation of the slides' content.
+
+[Supervisor] next -> Writer
+[Writer] A Feature Store is a system that stores ready-to-use features for machine learning models. Features are input variables used by models to make predictions. The Feature Store provides precomputed features so models can use them without recalculating [slide 40]. It does not calculate features; feature engineering happens elsewhere, and the store only stores the results [slide 50]. This enables "compute once, reuse many times" [slide 50].
 
 [Supervisor] next -> Reviewer
 [Reviewer] APPROVED
@@ -15,20 +21,26 @@ $ python src/main.py --thread demo "What is the difference between a data lake a
 [Supervisor] next -> FINISH
 
 === FINAL ANSWER ===
-A data lake stores raw data in its original format using schema-on-read [slide 31]. A data warehouse stores structured data with a predefined schema using schema-on-write and is optimized for analytical queries [slide 132]. The data lake keeps all data as it arrives, while the data warehouse organizes data for analysis [slide 23].
-(review: approved, sent back 0 time(s))
+A Feature Store is a system that stores ready-to-use features for machine learning models. Features are input variables used by models to make predictions. The Feature Store provides precomputed features so models can use them without recalculating [slide 40]. It does not calculate features; feature engineering happens elsewhere, and the store only stores the results [slide 50]. This enables "compute once, reuse many times" [slide 50].
+(review: approved, sent back 1 time(s))
 [exit code 0]
 
-$ python src/main.py --thread demo "Which of the two should keep raw camera images, and why?"
---- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 4 ---
+$ python src/main.py --thread demo "Why is it useful for training and serving?"
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 6 ---
 
-[Student] Which of the two should keep raw camera images, and why?
+[Student] Why is it useful for training and serving?
 
 [Supervisor] next -> Researcher
-[Researcher] Searched: ['raw camera images data lake data warehouse', 'data lake schema-on-read raw data', 'data warehouse schema-on-write structured data']. Slides: 24, 30, 33, 35, 37, 58, 59, 130, 132
+[Researcher] Searched: ['why is feature store useful for training', 'why is feature store useful for serving']. Slides: 40, 41, 45, 46, 50, 130
 
 [Supervisor] next -> Writer
-[Writer] The Data Lake should keep raw camera images. Raw images are unprocessed and come in various formats, so they need schema-on-read [slide 33]. Storing them in a Data Lake allows future projects to use the data without requiring immediate structure [slide 59]. A Data Warehouse requires structured data and is for analysis, not raw storage [slide 35]. Thus, raw camera images belong in the Data Lake [slide 30].
+[Writer] A Feature Store is useful for training because it provides consistent, historically calculated features [slide 41]. It is useful for serving because it delivers real-time, up-to-date feature values [slide 46]. This prevents training–serving skew, where models see different data during training and serving [slide 45]. By storing features once and reusing them, it ensures consistency and saves computation [slide 50]. This helps models perform reliably in production [slide 130].
+
+[Supervisor] next -> Reviewer
+[Reviewer] NEEDS_REWRITE: No slide supports: "This helps models perform reliably in production". Delete this sentence and keep the rest.
+
+[Supervisor] next -> Writer
+[Writer] A Feature Store is useful for training because it provides consistent, historically calculated features [slide 41]. It is useful for serving because it delivers real-time, up-to-date feature values [slide 46]. This prevents training–serving skew, where models see different data during training and serving [slide 45]. By storing features once and reusing them, it ensures consistency and saves computation [slide 50].
 
 [Supervisor] next -> Reviewer
 [Reviewer] APPROVED
@@ -36,42 +48,19 @@ $ python src/main.py --thread demo "Which of the two should keep raw camera imag
 [Supervisor] next -> FINISH
 
 === FINAL ANSWER ===
-The Data Lake should keep raw camera images. Raw images are unprocessed and come in various formats, so they need schema-on-read [slide 33]. Storing them in a Data Lake allows future projects to use the data without requiring immediate structure [slide 59]. A Data Warehouse requires structured data and is for analysis, not raw storage [slide 35]. Thus, raw camera images belong in the Data Lake [slide 30].
-(review: approved, sent back 0 time(s))
+A Feature Store is useful for training because it provides consistent, historically calculated features [slide 41]. It is useful for serving because it delivers real-time, up-to-date feature values [slide 46]. This prevents training–serving skew, where models see different data during training and serving [slide 45]. By storing features once and reusing them, it ensures consistency and saves computation [slide 50].
+(review: approved, sent back 1 time(s))
 [exit code 0]
 
 $ python src/main.py --thread demo --history
---- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 8 ---
-checkpoints saved: 18
-- Student: 'What is the difference between a data lake and a data warehouse?'
-- Writer: 'A data lake stores raw data in its original format using schema-on-read [slide 31]. A data warehouse'
-- Student: 'Which of the two should keep raw camera images, and why?'
-- Writer: 'The Data Lake should keep raw camera images. Raw images are unprocessed and come in various formats,'
-[exit code 0]
-
-$ python src/main.py --thread skew "What is training-serving skew, and how is random search different from grid search?"
---- MLOps Study Team | model: qwen3:4b-instruct | thread: skew | messages in memory: 0 ---
-
-[Student] What is training-serving skew, and how is random search different from grid search?
-
-[Supervisor] next -> Researcher
-[Researcher] Searched: ['training-serving skew', 'random search vs grid search']. Slides: 44, 45, 67, 68, 76, 103, 113, 119, 120, 121
-
-[Supervisor] next -> Writer
-[Writer] Training-serving skew occurs when a model receives different data during serving than during training, like Celsius vs. Fahrenheit temperatures [slide 45]. A Feature Store helps prevent this by ensuring consistent feature definitions [slide 45].  
-
-Random search selects configurations randomly, exploring more diverse values within a fixed budget [slide 121]. Grid search tests every combination from predefined lists, which is systematic but expensive for large search spaces [slide 120]. [slide 119]
-
-[Supervisor] next -> Reviewer
-[Reviewer] APPROVED
-
-[Supervisor] next -> FINISH
-
-=== FINAL ANSWER ===
-Training-serving skew occurs when a model receives different data during serving than during training, like Celsius vs. Fahrenheit temperatures [slide 45]. A Feature Store helps prevent this by ensuring consistent feature definitions [slide 45].  
-
-Random search selects configurations randomly, exploring more diverse values within a fixed budget [slide 121]. Grid search tests every combination from predefined lists, which is systematic but expensive for large search spaces [slide 120]. [slide 119]
-(review: approved, sent back 0 time(s))
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 12 ---
+checkpoints saved: 26
+- Student: 'What is a feature store?'
+- Writer: 'A Feature Store is a system that stores ready-to-use features for machine learning models. Features '
+- Writer: 'A Feature Store is a system that stores ready-to-use features for machine learning models. Features '
+- Student: 'Why is it useful for training and serving?'
+- Writer: 'A Feature Store is useful for training because it provides consistent, historically calculated featu'
+- Writer: 'A Feature Store is useful for training because it provides consistent, historically calculated featu'
 [exit code 0]
 
 $ python src/main.py --thread kubernetes "How do I deploy a model with Kubernetes?"

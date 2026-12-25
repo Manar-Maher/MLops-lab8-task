@@ -96,6 +96,11 @@ Your previous draft:
 
 The Reviewer rejected it: {state["feedback"]}
 Fix exactly that."""
+    elif state["feedback"]:
+        #--> after new research the draft is empty, but without the complaint the writer repeats the same mistake
+        fix = f"""
+The Reviewer rejected an earlier answer: {state["feedback"]}
+Use the slides to fix that. If the slides still do not support a sentence, leave that sentence out."""
     prompt = f"""You are a Writer who explains MLOps to students.
 Use ONLY the slides below. If they do not contain the answer, reply only: "{NOT_COVERED}"
 
@@ -135,10 +140,12 @@ def check_sources(draft: str, notes: dict) -> tuple[str, str]:
         score = overlap(text, " ".join(notes[n] for n in cited))
         best = max(notes, key=lambda n: overlap(text, notes[n]))
         best_score = overlap(text, notes[best])
-        if best_score < 0.3:
-            return "needs_research", f'No slide found so far supports: "{text}".'
-        if score < 0.3 or best_score - score >= 0.4:
-            return "needs_rewrite", f'Slide {", ".join(cited)} is the wrong source for: "{text}". Cite slide {best}.'
+        if score >= 0.3 and best_score - score < 0.4:
+            continue
+        if best_score < 0.5:
+            #--> not needs_research, bc searching for an invented sentence only brings unrelated slides
+            return "needs_rewrite", f'No slide supports: "{text}". Delete this sentence and keep the rest.'
+        return "needs_rewrite", f'Slide {", ".join(cited)} is the wrong source for: "{text}". Cite slide {best}.'
     return "", ""
 
 

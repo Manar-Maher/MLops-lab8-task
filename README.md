@@ -52,9 +52,11 @@ the third command is chat mode. to try another model set `TEAM_MODEL`.
 
 - **the supervisor uses rules, not an llm.** the order of work is known, and a small model can route wrong.
 - **sqlite and not MemorySaver**, bc MemorySaver is lost when the program closes. in the log the second question
-  runs as a new program and still understands "the two" from the first question.
+  runs as a new program and still understands that "it" means the feature store.
 - **the reviewer has two checks.** code compares every cited sentence with the slide it names, then the llm checks the
   meaning. i added the code check bc the llm alone approved an answer that cited an AutoML slide for a data lake fact.
+- **a sentence no slide supports gets deleted by the Writer**, not researched again, bc searching for an invented
+  sentence only brought unrelated slides. new research is only for parts of the question that are not answered yet.
 - **the loop stops after 3 rejections**, so the agents cant argue forever. the final line says if the answer was approved or not.
 
 ## limits

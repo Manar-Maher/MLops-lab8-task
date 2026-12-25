@@ -75,6 +75,20 @@ def test_research_goes_back_to_researcher(monkeypatch):
     assert path == ["Researcher", "Writer", "Reviewer"] * 2
 
 
+def test_writer_sees_the_complaint_after_new_research(monkeypatch):
+    prompts = []
+
+    class SpyLLM(FakeLLM):
+        def invoke(self, messages):
+            prompts.append(messages[0].content)
+            return super().invoke(messages)
+
+    run(monkeypatch, SpyLLM(["needs_research", "approved"]))
+    #--> only the writer calls the plain llm, the other agents get their own copy
+    assert len(prompts) == 2
+    assert "fix it" not in prompts[0] and "fix it" in prompts[1]
+
+
 def test_loop_stops_at_the_limit(monkeypatch):
     path, state = run(monkeypatch, FakeLLM(["needs_rewrite"] * 10))
     assert path.count("Reviewer") == nodes.MAX_REVISIONS
@@ -97,9 +111,9 @@ def test_wrong_source_goes_to_the_writer():
     assert status == "needs_rewrite" and "Cite slide 6" in problem
 
 
-def test_unsupported_fact_goes_to_the_researcher():
-    status, _ = nodes.check_rules("Neurons learn weights by gradient descent [slide 5].", SLIDES)
-    assert status == "needs_research"
+def test_unsupported_fact_must_be_deleted():
+    status, problem = nodes.check_rules("Neurons learn weights by gradient descent [slide 5].", SLIDES)
+    assert status == "needs_rewrite" and "Delete" in problem
 
 
 def test_good_answers_pass_the_rules():
