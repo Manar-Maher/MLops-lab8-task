@@ -1,0 +1,106 @@
+$ python src/main.py --thread demo "What is the difference between a data lake and a data warehouse?"
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 0 ---
+
+[Student] What is the difference between a data lake and a data warehouse?
+
+[Supervisor] next -> Researcher
+[Researcher] Searched: ['difference between data lake and data warehouse']. Slides: 23, 25, 31, 105, 132
+
+[Supervisor] next -> Writer
+[Writer] A data lake stores raw data in its original format using schema-on-read [slide 31]. A data warehouse stores structured data with a predefined schema using schema-on-write and is optimized for analytical queries [slide 132]. The data lake keeps all data as it arrives, while the data warehouse organizes data for analysis [slide 23].
+
+[Supervisor] next -> Reviewer
+[Reviewer] APPROVED
+
+[Supervisor] next -> FINISH
+
+=== FINAL ANSWER ===
+A data lake stores raw data in its original format using schema-on-read [slide 31]. A data warehouse stores structured data with a predefined schema using schema-on-write and is optimized for analytical queries [slide 132]. The data lake keeps all data as it arrives, while the data warehouse organizes data for analysis [slide 23].
+(review: approved, sent back 0 time(s))
+[exit code 0]
+
+$ python src/main.py --thread demo "Which of the two should keep raw camera images, and why?"
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 4 ---
+
+[Student] Which of the two should keep raw camera images, and why?
+
+[Supervisor] next -> Researcher
+[Researcher] Searched: ['raw camera images data lake data warehouse', 'data lake schema-on-read raw data', 'data warehouse schema-on-write structured data']. Slides: 24, 30, 33, 35, 37, 58, 59, 130, 132
+
+[Supervisor] next -> Writer
+[Writer] The Data Lake should keep raw camera images. Raw images are unprocessed and come in various formats, so they need schema-on-read [slide 33]. Storing them in a Data Lake allows future projects to use the data without requiring immediate structure [slide 59]. A Data Warehouse requires structured data and is for analysis, not raw storage [slide 35]. Thus, raw camera images belong in the Data Lake [slide 30].
+
+[Supervisor] next -> Reviewer
+[Reviewer] APPROVED
+
+[Supervisor] next -> FINISH
+
+=== FINAL ANSWER ===
+The Data Lake should keep raw camera images. Raw images are unprocessed and come in various formats, so they need schema-on-read [slide 33]. Storing them in a Data Lake allows future projects to use the data without requiring immediate structure [slide 59]. A Data Warehouse requires structured data and is for analysis, not raw storage [slide 35]. Thus, raw camera images belong in the Data Lake [slide 30].
+(review: approved, sent back 0 time(s))
+[exit code 0]
+
+$ python src/main.py --thread demo --history
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: demo | messages in memory: 8 ---
+checkpoints saved: 18
+- Student: 'What is the difference between a data lake and a data warehouse?'
+- Writer: 'A data lake stores raw data in its original format using schema-on-read [slide 31]. A data warehouse'
+- Student: 'Which of the two should keep raw camera images, and why?'
+- Writer: 'The Data Lake should keep raw camera images. Raw images are unprocessed and come in various formats,'
+[exit code 0]
+
+$ python src/main.py --thread skew "What is training-serving skew, and how is random search different from grid search?"
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: skew | messages in memory: 0 ---
+
+[Student] What is training-serving skew, and how is random search different from grid search?
+
+[Supervisor] next -> Researcher
+[Researcher] Searched: ['training-serving skew', 'random search vs grid search']. Slides: 44, 45, 67, 68, 76, 103, 113, 119, 120, 121
+
+[Supervisor] next -> Writer
+[Writer] Training-serving skew occurs when a model receives different data during serving than during training, like Celsius vs. Fahrenheit temperatures [slide 45]. A Feature Store helps prevent this by ensuring consistent feature definitions [slide 45].  
+
+Random search selects configurations randomly, exploring more diverse values within a fixed budget [slide 121]. Grid search tests every combination from predefined lists, which is systematic but expensive for large search spaces [slide 120]. [slide 119]
+
+[Supervisor] next -> Reviewer
+[Reviewer] APPROVED
+
+[Supervisor] next -> FINISH
+
+=== FINAL ANSWER ===
+Training-serving skew occurs when a model receives different data during serving than during training, like Celsius vs. Fahrenheit temperatures [slide 45]. A Feature Store helps prevent this by ensuring consistent feature definitions [slide 45].  
+
+Random search selects configurations randomly, exploring more diverse values within a fixed budget [slide 121]. Grid search tests every combination from predefined lists, which is systematic but expensive for large search spaces [slide 120]. [slide 119]
+(review: approved, sent back 0 time(s))
+[exit code 0]
+
+$ python src/main.py --thread kubernetes "How do I deploy a model with Kubernetes?"
+--- MLOps Study Team | model: qwen3:4b-instruct | thread: kubernetes | messages in memory: 0 ---
+
+[Student] How do I deploy a model with Kubernetes?
+
+[Supervisor] next -> Researcher
+[Researcher] Searched: ['deploy model with kubernetes']. Slides: 4, 40, 64, 70, 82
+
+[Supervisor] next -> Writer
+[Writer] The slides do not cover this.
+
+[Supervisor] next -> Reviewer
+[Reviewer] NEEDS_RESEARCH: The question is: 'How do I deploy a model with Kubernetes?'
+
+[Supervisor] next -> Researcher
+[Researcher] Searched: ['deploy model kubernetes']. Slides: 4, 40, 64, 70, 82
+
+[Supervisor] next -> Writer
+[Writer] The slides do not cover this.
+
+[Supervisor] next -> Reviewer
+[Reviewer] APPROVED
+
+[Supervisor] next -> FINISH
+
+=== FINAL ANSWER ===
+The slides do not cover this.
+(review: approved, sent back 1 time(s))
+[exit code 0]
+
