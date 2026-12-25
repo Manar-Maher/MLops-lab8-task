@@ -1,4 +1,3 @@
-"""Fast checks with a fake llm, so they run without ollama."""
 import sqlite3
 import sys
 from pathlib import Path
